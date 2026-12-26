@@ -1,5 +1,16 @@
 import type { BookingRecord, ContactQuery, EventConfig } from '../types/event';
 
+function assetPath(relativePath: string): string {
+  const base =
+    typeof import.meta !== 'undefined' &&
+    typeof import.meta.env?.BASE_URL === 'string' &&
+    import.meta.env.BASE_URL.length > 0
+      ? import.meta.env.BASE_URL
+      : './';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${relativePath.replace(/^\/+/, '')}`;
+}
+
 export const EVENT_CONFIG: EventConfig = {
   eventName: 'SkyFest Kite Carnival 2027',
   shortName: 'SkyFest',
@@ -24,7 +35,7 @@ export const EVENT_CONFIG: EventConfig = {
     'Hi SkyFest 2027 Team! I have a question regarding tickets and event entry.',
   supportEmail: 'hello@skyfest2027.in',
   instagramHandle: '@skyfestindia',
-  heroImage: '/src/assets/images/hero_kite_festival_1798302796361.jpg',
+  heroImage: assetPath('src/assets/images/hero_kite_festival_1798302796361.jpg'),
   demoAdminPin: '2027',
   platformFeeRate: 0.02,
   maxPassesPerOrder: 10,
@@ -117,7 +128,7 @@ export const EVENT_CONFIG: EventConfig = {
       description:
         'Pick up balanced bamboo-frame patang kites and 100% natural cotton thread wound on wooden charkhis right at the kit counter inside Gate A.',
       detail: 'Zero glass-coated or synthetic string permitted',
-      image: '/src/assets/images/gallery_kite_kits_1798302799159.jpg',
+      image: assetPath('src/assets/images/gallery_kite_kits_1798302799159.jpg'),
     },
     {
       number: '02',
@@ -126,7 +137,7 @@ export const EVENT_CONFIG: EventConfig = {
       description:
         'Start the morning with acoustic Rajasthani folk ensembles, build energy with afternoon dhol tasha, and close the sky under a headline sunset DJ set.',
       detail: 'Open-air sound system tuned to riverfront acoustics',
-      image: '/src/assets/images/gallery_sunset_dj_1798302800667.jpg',
+      image: assetPath('src/assets/images/gallery_sunset_dj_1798302800667.jpg'),
     },
     {
       number: '03',
@@ -135,7 +146,7 @@ export const EVENT_CONFIG: EventConfig = {
       description:
         'Hot undhiyu with puri, saffron jalebi, stuffed chaat platters, roasted peanuts, chikki hampers, and masala kulhad chai poured fresh all day.',
       detail: 'Vegetarian, Jain & vegan counters clearly marked',
-      image: '/src/assets/images/gallery_food_court_1798302800442.jpg',
+      image: assetPath('src/assets/images/gallery_food_court_1798302800442.jpg'),
     },
     {
       number: '04',
@@ -144,7 +155,7 @@ export const EVENT_CONFIG: EventConfig = {
       description:
         'Compete in Longest Flight, Most Creative Handcrafted Kite, and the crowd-favorite Squad Sky Battle with trophies awarded at dusk.',
       detail: 'Registration opens at 9:30 AM at the Judge Tent',
-      image: '/src/assets/images/gallery_kite_crowd_1798302799708.jpg',
+      image: assetPath('src/assets/images/gallery_kite_crowd_1798302799708.jpg'),
     },
   ],
 
@@ -237,7 +248,7 @@ export const EVENT_CONFIG: EventConfig = {
       title: 'Golden Hour Riverfront Sky',
       caption: 'Over 4,000 diamond kites hovering above the heritage riverfront arches during last edition.',
       category: 'Previous Highlights',
-      imageUrl: '/src/assets/images/hero_kite_festival_1798302796361.jpg',
+      imageUrl: assetPath('src/assets/images/hero_kite_festival_1798302796361.jpg'),
       aspect: 'wide',
     },
     {
@@ -245,7 +256,7 @@ export const EVENT_CONFIG: EventConfig = {
       title: 'Three Generations on the Lawn',
       caption: 'Families, college groups, and veteran flyers sharing cotton spools across the main green.',
       category: 'Previous Highlights',
-      imageUrl: '/src/assets/images/gallery_kite_crowd_1798302799708.jpg',
+      imageUrl: assetPath('src/assets/images/gallery_kite_crowd_1798302799708.jpg'),
       aspect: 'standard',
     },
     {
@@ -253,7 +264,7 @@ export const EVENT_CONFIG: EventConfig = {
       title: 'VIP Rooftop Canopy Lounge',
       caption: 'Indigo shaded canopies, marigold garlands, and warm twilight views reserved for rooftop pass holders.',
       category: 'Venue Setup',
-      imageUrl: '/src/assets/images/gallery_venue_rooftop_1798302798908.jpg',
+      imageUrl: assetPath('src/assets/images/gallery_venue_rooftop_1798302798908.jpg'),
       aspect: 'standard',
     },
     {
@@ -261,7 +272,7 @@ export const EVENT_CONFIG: EventConfig = {
       title: 'Official Cotton Kite Kit',
       caption: 'Hand-selected bamboo patangs paired with wooden charkhis wrapped in safe, eco-friendly cotton thread.',
       category: 'Kite Kits',
-      imageUrl: '/src/assets/images/gallery_kite_kits_1798302799159.jpg',
+      imageUrl: assetPath('src/assets/images/gallery_kite_kits_1798302799159.jpg'),
       aspect: 'standard',
     },
     {
@@ -269,7 +280,7 @@ export const EVENT_CONFIG: EventConfig = {
       title: 'Dhol Meets Sunset DJ',
       caption: 'Twilight acoustics blending live Punjabi dhol rhythms with festival electronics as kites drift overhead.',
       category: 'Previous Highlights',
-      imageUrl: '/src/assets/images/gallery_sunset_dj_1798302800667.jpg',
+      imageUrl: assetPath('src/assets/images/gallery_sunset_dj_1798302800667.jpg'),
       aspect: 'standard',
     },
     {
@@ -277,7 +288,7 @@ export const EVENT_CONFIG: EventConfig = {
       title: 'Chai & Chaat Pavilion',
       caption: 'Artisanal street food stalls lit with brass lanterns serving kulhad chai, jalebi, and seasonal delicacies.',
       category: 'Venue Setup',
-      imageUrl: '/src/assets/images/gallery_food_court_1798302800442.jpg',
+      imageUrl: assetPath('src/assets/images/gallery_food_court_1798302800442.jpg'),
       aspect: 'wide',
     },
   ],

@@ -15,26 +15,17 @@ import { AdminPage } from './pages/AdminPage';
 import { EVENT_CONFIG } from './config/eventConfig';
 import { fetchTicketTiers } from './services/dataService';
 import type { AppRoute, PassTierId, PolicySlug, TicketTier } from './types/event';
-import { getLowestTierPrice, getRemainingSeats } from './utils/bookingUtils';
-
-function parseRoute(pathname: string): AppRoute {
-  const clean = pathname.replace(/\/+$/, '') || '/';
-  if (clean === '/admin') return { view: 'admin' };
-  if (clean === '/privacy-policy') return { view: 'policy', slug: 'privacy-policy' };
-  if (clean === '/terms') return { view: 'policy', slug: 'terms' };
-  if (clean === '/refund-policy') return { view: 'policy', slug: 'refund-policy' };
-  if (clean === '/contact-info') return { view: 'policy', slug: 'contact-info' };
-  return { view: 'home' };
-}
-
-function routeToPath(route: AppRoute): string {
-  if (route.view === 'admin') return '/admin';
-  if (route.view === 'policy') return `/${route.slug}`;
-  return '/';
-}
+import {
+  getLowestTierPrice,
+  getRemainingSeats,
+  parseAppRoute,
+  routeToHash,
+} from './utils/bookingUtils';
 
 export default function App() {
-  const [route, setRoute] = useState<AppRoute>(() => parseRoute(window.location.pathname));
+  const [route, setRoute] = useState<AppRoute>(() =>
+    parseAppRoute(window.location.hash, window.location.pathname)
+  );
   const [tiers, setTiers] = useState<TicketTier[]>(EVENT_CONFIG.ticketTiers);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedTierId, setSelectedTierId] = useState<PassTierId | undefined>(undefined);
@@ -50,17 +41,17 @@ export default function App() {
   }, [refreshTiers]);
 
   useEffect(() => {
-    const handlePopState = () => {
-      setRoute(parseRoute(window.location.pathname));
+    const handleHashChange = () => {
+      setRoute(parseAppRoute(window.location.hash, window.location.pathname));
     };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
   const navigate = useCallback((next: AppRoute) => {
-    const targetPath = routeToPath(next);
-    if (window.location.pathname !== targetPath) {
-      window.history.pushState({}, '', targetPath);
+    const targetHash = routeToHash(next);
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
     }
     setRoute(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });

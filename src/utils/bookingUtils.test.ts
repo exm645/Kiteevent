@@ -7,7 +7,9 @@ import {
   encodeQrPayload,
   generateTicketId,
   normalizeIndianPhone,
+  parseAppRoute,
   parseQrPayload,
+  routeToHash,
   validateAttendeeInput,
 } from './bookingUtils';
 import { EVENT_CONFIG, SEED_BOOKINGS } from '../config/eventConfig';
@@ -80,4 +82,18 @@ test('buildBookingsCsv escapes commas and quotes properly', () => {
   assert.equal(lines.length, SEED_BOOKINGS.length + 1);
   assert.ok(lines[0].includes('Ticket ID'));
   assert.ok(lines[1].includes('SKYFEST-2027-A4K9'));
+});
+
+test('parseAppRoute and routeToHash handle GitHub Pages subpaths and hash routes', () => {
+  assert.deepEqual(parseAppRoute('', '/skyfest-kite-carnival/'), { view: 'home' });
+  assert.deepEqual(parseAppRoute('#/', '/skyfest-kite-carnival/'), { view: 'home' });
+  assert.deepEqual(parseAppRoute('#/admin', '/skyfest-kite-carnival/'), { view: 'admin' });
+  assert.deepEqual(parseAppRoute('#/privacy-policy/', '/skyfest-kite-carnival/'), {
+    view: 'policy',
+    slug: 'privacy-policy',
+  });
+  assert.deepEqual(parseAppRoute('', '/admin'), { view: 'admin' });
+  assert.equal(routeToHash({ view: 'home' }), '#/');
+  assert.equal(routeToHash({ view: 'admin' }), '#/admin');
+  assert.equal(routeToHash({ view: 'policy', slug: 'refund-policy' }), '#/refund-policy');
 });

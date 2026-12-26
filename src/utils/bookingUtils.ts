@@ -1,4 +1,5 @@
 import type {
+  AppRoute,
   BookingLineItem,
   BookingRecord,
   BookingSelection,
@@ -243,4 +244,22 @@ export function buildWhatsAppUrl(phoneDigits: string, message: string): string {
   const cleanDigits = phoneDigits.replace(/\D/g, '');
   const fullNumber = cleanDigits.length === 10 ? `91${cleanDigits}` : cleanDigits;
   return `https://wa.me/${fullNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export function parseAppRoute(hash: string, pathname: string): AppRoute {
+  const cleanHash = hash.replace(/^#/, '').replace(/\/+$/, '');
+  const candidate = cleanHash || pathname.replace(/\/+$/, '') || '/';
+
+  if (candidate === '/admin') return { view: 'admin' };
+  if (candidate === '/privacy-policy') return { view: 'policy', slug: 'privacy-policy' };
+  if (candidate === '/terms') return { view: 'policy', slug: 'terms' };
+  if (candidate === '/refund-policy') return { view: 'policy', slug: 'refund-policy' };
+  if (candidate === '/contact-info') return { view: 'policy', slug: 'contact-info' };
+  return { view: 'home' };
+}
+
+export function routeToHash(route: AppRoute): string {
+  if (route.view === 'admin') return '#/admin';
+  if (route.view === 'policy') return `#/${route.slug}`;
+  return '#/';
 }

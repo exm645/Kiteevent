@@ -60,14 +60,18 @@ function writeLocal<T>(key: string, value: T): void {
 
 function ensureDemoSeeded(): void {
   if (typeof window === 'undefined') return;
-  if (!window.localStorage.getItem(STORAGE_KEYS.tiers)) {
-    writeLocal(STORAGE_KEYS.tiers, EVENT_CONFIG.ticketTiers);
-  }
-  if (!window.localStorage.getItem(STORAGE_KEYS.bookings)) {
-    writeLocal(STORAGE_KEYS.bookings, SEED_BOOKINGS);
-  }
-  if (!window.localStorage.getItem(STORAGE_KEYS.queries)) {
-    writeLocal(STORAGE_KEYS.queries, SEED_QUERIES);
+  try {
+    if (!window.localStorage.getItem(STORAGE_KEYS.tiers)) {
+      writeLocal(STORAGE_KEYS.tiers, EVENT_CONFIG.ticketTiers);
+    }
+    if (!window.localStorage.getItem(STORAGE_KEYS.bookings)) {
+      writeLocal(STORAGE_KEYS.bookings, SEED_BOOKINGS);
+    }
+    if (!window.localStorage.getItem(STORAGE_KEYS.queries)) {
+      writeLocal(STORAGE_KEYS.queries, SEED_QUERIES);
+    }
+  } catch {
+    // Ignore storage access errors in strict privacy or sandboxed frames
   }
 }
 
