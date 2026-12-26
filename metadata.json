@@ -1,0 +1,6 @@
+{
+  "name": "SkyFest Kite Carnival 2027",
+  "description": "Mobile-first kite festival event & ticketing platform with live pass inventory, digital QR entry passes, Razorpay checkout, and gate scanner admin console.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
